@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Eclipse Requiem - Expansion Phase</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="game-container" class="fullscreen-viewport">
+        <!-- SEAMLESS RPG CANVAS STAGE -->
+        <canvas id="combatPlayground"></canvas>
+
+        <!-- HIGH-INTENSITY FLASH OVERLAY FOR WARPS & LIGHTNING -->
+        <div id="flashOverlay" class="flash-hide"></div>
+
+        <!-- CINEMATIC BORDER / QUEST BANNER ALERT -->
+        <div id="countryBanner" class="banner-hide">NOW ENTERING: SHINOBI METROPOLIS</div>
+
+        <!-- MAIN VIEWPORT LIVE HUD INTERFACE -->
+        <div class="hud-header">
+            <div class="hud-left-stats">
+                <div class="hud-row">
+                    <span class="badge status-gold" id="playerLvlBadge">LVL 49 SHINOBI</span> 
+                    <span class="badge status-blue">CHAKRA: <span id="aetherVal">15</span> / 150 CP</span>
+                </div>
+                <div class="hud-row sub-hud">
+                    <span class="label">COORDS:</span>&nbsp;<span id="coordDisplay">X: -334, Y: -372</span>
+                    &nbsp;|&nbsp;<span class="label">TIME:</span>&nbsp;<span id="timeClockDisplay">12:00</span>
+                </div>
+            </div>
+            
+            <div class="hud-center-audio">
+                <button id="musicToggleBtn" class="audio-btn" onclick="toggleSystemMusic()">🎵 START SEAMLESS OST</button>
+                <button id="campfireToggleBtn" class="camp-hud-btn hud-hidden" onclick="toggleCampfireMode()">⛺ CAMPFIRE [C]</button>
+                <div id="audioStatusText" class="audio-caption">OST: Suspended | Synth Ready</div>
+            </div>
+            
+            <div class="hud-right-stats">
+                <div class="stat-pill">🌍 REGION: <span id="currentCountryText" style="color:var(--neon-cyan);">SHINOBI METROPOLIS</span></div>
+                <div class="stat-pill">🌦️ WEATHER: <span id="weatherDisplay" style="color:var(--neon-orange);">CLEAR</span></div>
+            </div>
+        </div>
+
+        <!-- LEFT SIDEBAR DOCK: INVENTORY & PERSONALITY READOUT -->
+        <div class="inventory-sidebar-dock">
+            <div class="inv-header">🎒 BAGPACK STORAGE</div>
+            <div class="inv-slot active-weapon" id="slotWeapon">🗡️ Zanpakuto: ECLIPSE</div>
+            <div class="inv-slot" id="slotFruit" onclick="useInventoryFruit()">🍎 Chakra Fruit: <span id="countFruit">2</span></div>
+            
+            <div class="inv-header" style="margin-top: 10px;">📊 SHINOBI ATTRIBUTES</div>
+            <div class="stat-row">EXP: <span id="statExp">65</span> / 100</div>
+            <div class="stat-row" style="color:var(--neon-cyan);">ATK BONUS: +<span id="statAtkBonus">60</span>%</div>
+            <div class="stat-row" style="color:var(--neon-orange);" id="auraDisplayLabel">AURA: HOPEFUL (Gold)</div>
+            <div class="stat-row" style="color:#a2b4c7; font-size: 8px; margin-top: 4px;" id="statPointsAlert">4 STAT POINTS AVAILABLE</div>
+        </div>
+
+        <!-- FLOATING INTERACTIONS PROMPT NOTIFIER -->
+        <div id="interactionPrompt" class="prompt-hidden" onclick="triggerActiveNPCInteraction()">
+            <div class="prompt-icon">💬</div>
+            <div class="prompt-label">PRESS [H] OR CLICK TO TALK</div>
+        </div>
+
+        <!-- JRPG CINEMATIC DIALOGUE CONTAINER WITH MULTI-CHOICES DOCK -->
+        <div id="dialogueContainer" class="dialogue-box hidden">
+            <div class="dialogue-speaker" id="dialogueSpeaker">NINJA RECKONING</div>
+            <div class="dialogue-text" id="dialogueText">...</div>
+            <div id="dialogueChoicesOptions" class="choices-flex-dock">
+                <!-- DYNAMIC CHOICE BUTTONS GENERATED VIA SCRIPT -->
+            </div>
+            <div class="dialogue-hint" id="dialogueHintText">Press Space or Tap Screen to continue</div>
+        </div>
+
+        <!-- RESTRICTED MOBILE COMFORT TOUCH CONTROLLERS HUD -->
+        <div class="mobile-hud-controls">
+            <!-- LEFT NAVIGATION STEERING JOYSTICK -->
+            <div class="joystick-wrapper">
+                <div class="virtual-joystick-base" id="joyBase">
+                    <div class="virtual-joystick-stick" id="joystickKnob"></div>
+                </div>
+                <div class="joystick-descriptor">WASD KEYS / DRAG HANDLE TO RUN</div>
+            </div>
+
+            <!-- RIGHT 4-MOVE COMFORT ATTACK WHEEL -->
+            <div class="combat-wheel">
+                <button class="skill-node node-purple" onclick="executeBankaiWarp()">BANKAI DASH<br><small>[Key: R]</small></button>
+                <button class="skill-node node-blue" onclick="executeSolidKamehameha()">KAMEHAMEHA<br><small>[Key: F]</small></button>
+                <button class="skill-node node-orange" onclick="triggerUltimate('final-flash')">FINAL FLASH<br><small>[Key: Q]</small></button>
+                <button class="skill-node node-cyan" onclick="triggerUltimate('quirk')">CHAKRA FRUIT<br><small>[Key: E]</small></button>
+                <button class="main-attack-trigger" onclick="performBasicMelee()">ATTACK SLASH [Space]<br><small id="attackSub">Kinetic Katana Cut</small></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
