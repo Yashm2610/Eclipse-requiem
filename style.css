@@ -317,3 +317,6 @@ canvas {
 
 /* Enhancement part 14 */
 .neon-border { border: 2px solid var(--neon-cyan); box-shadow: 0 0 10px var(--neon-cyan); }
+
+/* Enhancement part 15 */
+.text-gradient { background: -webkit-linear-gradient(var(--neon-blue), var(--neon-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
