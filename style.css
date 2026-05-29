@@ -311,3 +311,6 @@ canvas {
 
 /* Enhancement part 12 */
 .hover-lift { transition: transform 0.2s; }
+
+/* Enhancement part 13 */
+.hover-lift:hover { transform: translateY(-3px); }
