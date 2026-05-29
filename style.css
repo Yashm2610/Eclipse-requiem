@@ -314,3 +314,6 @@ canvas {
 
 /* Enhancement part 13 */
 .hover-lift:hover { transform: translateY(-3px); }
+
+/* Enhancement part 14 */
+.neon-border { border: 2px solid var(--neon-cyan); box-shadow: 0 0 10px var(--neon-cyan); }
