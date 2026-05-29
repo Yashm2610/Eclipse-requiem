@@ -275,3 +275,6 @@ canvas {
 @keyframes structuralShaker { 0% { transform: translate(0.5px, 0.5px); } 100% { transform: translate(-0.5px, -0.5px); } }
 
 .hidden { display: none !important; }
+
+/* Enhancement part 1 */
+.glow-text-1 { text-shadow: 0 0 5px var(--neon-blue); }
