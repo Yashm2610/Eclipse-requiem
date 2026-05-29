@@ -302,3 +302,6 @@ canvas {
 
 /* Enhancement part 9 */
 .pulse-anim { animation: pulse 1.5s infinite; }
+
+/* Enhancement part 10 */
+@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
