@@ -299,3 +299,6 @@ canvas {
 
 /* Enhancement part 8 */
 @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+/* Enhancement part 9 */
+.pulse-anim { animation: pulse 1.5s infinite; }
