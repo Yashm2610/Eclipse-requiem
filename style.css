@@ -284,3 +284,6 @@ canvas {
 
 /* Enhancement part 3 */
 .bg-gradient-1 { background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple)); }
+
+/* Enhancement part 4 */
+.bg-gradient-2 { background: linear-gradient(135deg, var(--neon-orange), var(--neon-crimson)); }
