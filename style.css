@@ -278,3 +278,6 @@ canvas {
 
 /* Enhancement part 1 */
 .glow-text-1 { text-shadow: 0 0 5px var(--neon-blue); }
+
+/* Enhancement part 2 */
+.glow-text-2 { text-shadow: 0 0 10px var(--neon-purple); }
