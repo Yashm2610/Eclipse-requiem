@@ -281,3 +281,6 @@ canvas {
 
 /* Enhancement part 2 */
 .glow-text-2 { text-shadow: 0 0 10px var(--neon-purple); }
+
+/* Enhancement part 3 */
+.bg-gradient-1 { background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple)); }
